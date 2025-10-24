@@ -6,7 +6,8 @@ from app.api import extract
 from app.api import ask
 from app.api import audit
 from app.api import metrics
-
+from dotenv import load_dotenv
+load_dotenv()
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,

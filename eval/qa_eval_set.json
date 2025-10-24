@@ -1,0 +1,70 @@
+{
+  "test_cases": [
+    {
+      "id": 1,
+      "question": "What is the contract term?",
+      "expected_answer_contains": ["12 months", "one year", "1 year"],
+      "difficulty": "easy"
+    },
+    {
+      "id": 2,
+      "question": "Who are the parties to this agreement?",
+      "expected_answer_contains": ["party", "company"],
+      "difficulty": "easy"
+    },
+    {
+      "id": 3,
+      "question": "What is the termination notice period?",
+      "expected_answer_contains": ["30 days", "notice"],
+      "difficulty": "medium"
+    },
+    {
+      "id": 4,
+      "question": "Is there an auto-renewal clause?",
+      "expected_answer_contains": ["yes", "no", "auto", "renew"],
+      "difficulty": "medium"
+    },
+    {
+      "id": 5,
+      "question": "What is the liability cap amount?",
+      "expected_answer_contains": ["100000", "$100", "cap", "limit"],
+      "difficulty": "medium"
+    },
+    {
+      "id": 6,
+      "question": "Under what governing law is this contract?",
+      "expected_answer_contains": ["delaware", "california", "new york", "law"],
+      "difficulty": "easy"
+    },
+    {
+      "id": 7,
+      "question": "What are the payment terms?",
+      "expected_answer_contains": ["net", "days", "payment"],
+      "difficulty": "medium"
+    },
+    {
+      "id": 8,
+      "question": "Are there confidentiality obligations?",
+      "expected_answer_contains": ["yes", "no", "confidential"],
+      "difficulty": "easy"
+    },
+    {
+      "id": 9,
+      "question": "What happens if either party breaches the agreement?",
+      "expected_answer_contains": ["breach", "terminate", "remedy", "damages"],
+      "difficulty": "hard"
+    },
+    {
+      "id": 10,
+      "question": "Can this contract be assigned to a third party?",
+      "expected_answer_contains": ["assign", "yes", "no", "consent"],
+      "difficulty": "hard"
+    },
+    {
+      "id": 11,
+      "question": "Your question here?",
+      "expected_answer_contains": ["keyword1", "keyword2"],
+      "difficulty": "easy"
+    }
+  ]
+}
