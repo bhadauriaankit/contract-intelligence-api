@@ -34,6 +34,7 @@ git clone <your-repo-url>
 cd contract-intelligence-api
 ```
 
+
 2. **Set OpenAI API Key**
 ```bash
 # Edit .env file
