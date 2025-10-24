@@ -4,6 +4,7 @@ import logging
 from app.api import ingest
 from app.api import extract
 from app.api import ask
+from app.api import audit
 
 # Configure logging
 logging.basicConfig(
@@ -38,6 +39,7 @@ async def health_check():
 app.include_router(ingest.router)
 app.include_router(extract.router)
 app.include_router(ask.router)
+app.include_router(audit.router) 
 
 if __name__ == "__main__":
     import uvicorn
