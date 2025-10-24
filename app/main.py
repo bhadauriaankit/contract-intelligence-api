@@ -5,6 +5,7 @@ from app.api import ingest
 from app.api import extract
 from app.api import ask
 from app.api import audit
+from app.api import metrics
 
 # Configure logging
 logging.basicConfig(
@@ -40,6 +41,7 @@ app.include_router(ingest.router)
 app.include_router(extract.router)
 app.include_router(ask.router)
 app.include_router(audit.router) 
+app.include_router(metrics.router)
 
 if __name__ == "__main__":
     import uvicorn
