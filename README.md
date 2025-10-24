@@ -391,8 +391,8 @@ MIT License - see [LICENSE](LICENSE) file for details.
 ## 👨‍💻 Author
 
 **Your Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- Email: your.email@example.com
+- GitHub: [@yourusername](https://github.com/bhadauriaankit)
+- Email: ankitsingh20114@gmail.com
 
 ## 🙏 Acknowledgments
 
