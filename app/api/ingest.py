@@ -5,11 +5,16 @@ from app.models.database import get_db
 from app.models.models import Document, DocumentChunk
 from app.services.pdf_processor import PDFProcessor
 import logging
+from app.services.openai_service import OpenAIService
+from app.services.vector_store import VectorStore
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/ingest", tags=["Ingestion"])
 
+
 pdf_processor = PDFProcessor()
+openai_service = OpenAIService()
+vector_store = VectorStore()
 
 @router.post("/")
 async def ingest_documents(
@@ -40,6 +45,7 @@ async def ingest_documents(
             
             # Save PDF
             document_id, file_path, file_size = pdf_processor.save_pdf(content, file.filename)
+           
             
             # Extract text
             extraction_result = pdf_processor.extract_text_pymupdf(file_path)
@@ -75,8 +81,16 @@ async def ingest_documents(
                     char_end=chunk["char_end"]
                 )
                 db.add(db_chunk)
+                
             
             db.commit()
+             # Generate embeddings for chunks
+            chunk_texts = [chunk["chunk_text"] for chunk in chunks]
+            embeddings = openai_service.generate_embeddings(chunk_texts)
+
+            # Store embeddings
+            vector_store.store_embeddings(db, document_id, embeddings)
+
             
             result["uploaded"].append({
                 "document_id": document_id,
@@ -85,7 +99,10 @@ async def ingest_documents(
                 "chunks": len(chunks)
             })
             
+            
             logger.info(f"Successfully ingested document: {document_id}")
+            
+      
             
         except Exception as e:
             logger.error(f"Error processing {file.filename}: {str(e)}")
