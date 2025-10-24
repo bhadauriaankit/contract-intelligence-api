@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import logging
+from app.api import ingest
 
 # Configure logging
 logging.basicConfig(
@@ -31,6 +32,8 @@ async def root():
 @app.get("/healthz")
 async def health_check():
     return {"status": "healthy", "service": "contract-intelligence-api"}
+
+app.include_router(ingest.router)
 
 if __name__ == "__main__":
     import uvicorn
